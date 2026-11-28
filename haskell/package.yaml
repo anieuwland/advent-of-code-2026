@@ -1,0 +1,5 @@
+name: eu.nimmerfort.aoc2026
+version: "1.0.0"
+dependencies: base
+executable:
+  main: 01-a0c2026.hs
