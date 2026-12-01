@@ -6,13 +6,19 @@ main :: IO ()
 main = do
     input <- readFile "01-input.txt"
     let values = map read $ lines input
-    let counts = foldr tally M.empty values
-    let sorted = sortBy (\(_, a) (_, b) -> compare b a) (M.toList counts)
-    let top3 = take 3 sorted
-    putStrLn $ show top3
-    let top3 = map fst $ take 3 sorted
-    let answer = foldr (*) 1 top3
-    putStrLn $ show answer
+    let counts = M.toList $ foldr tally M.empty values
+    -- Most common 3
+    putStrLn $ show $ answer most counts
+    -- Least common 3
+    putStrLn $ show $ answer least counts
+  where most = (\(_, a) (_, b) -> compare b a)
+        least = (\(_, a) (_, b) -> compare a b)
+
+
+answer :: ((Int, Int) -> (Int, Int) -> Ordering) -> [(Int, Int)] -> Int
+answer comparator counts = foldr (*) 1 top3
+  where top3 = map fst $ take 3 $ sortBy comparator counts
+
 
 tally :: Int -> Map Int Int -> Map Int Int
 tally key map = M.insertWith (\old new -> old + new) key 1 map
