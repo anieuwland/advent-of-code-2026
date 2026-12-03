@@ -2,13 +2,6 @@ import Data.List (groupBy, sortBy, nub, sort)
 import Data.Map.Strict (Map)
 import qualified Data.Map.Strict as M
 
--- main :: IO ()
--- main = do
---     input <- readFile "01-input.txt"
---     let answer = (take 3 $ reverse $ nub $ sort $ map read $ lines input) :: [Int]
---     putStrLn $ show answer
---     putStrLn $ show $ product answer
-
 
 main :: IO ()
 main = do
