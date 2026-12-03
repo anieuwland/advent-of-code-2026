@@ -1,5 +1,5 @@
 import Data.Char (isSpace)
-import Data.List (dropWhileEnd, span)
+import Data.List (dropWhileEnd)
 
 main :: IO ()
 main = do
@@ -15,10 +15,15 @@ travel road_ (dst:path) = length traversed + travel ahead path
 
 
 visit :: String -> Char -> (String, String)
-visit road dst =
-    case span (/= dst) road of
-        (before, matched:after) -> (before ++ [matched], after)
-        (before, [])            -> (before, [])
+visit road dst = span' (/= dst) road
+
+
+-- Custom span that _also_ takes (left-delivers) the first character for which
+-- the predicate is false.
+span' :: (Char -> Bool) -> String -> (String, String)
+span' _ [] = ("", "")
+span' take (a:as) | take a = let (taken, left) = span' take as in (a:taken, left)
+                  | otherwise = ([a], as)
 
 
 road :: String
