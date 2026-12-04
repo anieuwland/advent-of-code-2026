@@ -5,8 +5,9 @@ type Field = Array Int Char
 main :: IO ()
 main = do
     input <- readFile "03-aoc2026.txt"
-    let rows = lines input
-    let answer = countSquares (toField rows) (length $ head rows)
+    let field = toField $ lines input
+    let width = round $ sqrt $ fromIntegral $ length field  -- asumes a square
+    let answer = countSquares field width
     print answer
 
 
